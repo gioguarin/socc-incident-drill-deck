@@ -4,7 +4,38 @@ A **2-file, zero-server, MIT-licensed** interactive tabletop incident response d
 
 - **What it's for:** Run randomized, turn-based SOC tabletop exercises (entry vectors, active pivots, stakeholder bridge comms, mid-incident twists, and an After-Action Report) using **your own team's custom cards** stored in a plain Google Sheet — with zero external hosting, zero backend servers, zero logins, and zero build tools.
 - **Live Demo:** [gioguarin.com/socc-simulator](https://gioguarin.com/socc-simulator/)
-- **Direct 2-File Bundle:** [Download `socc-drill-deck-apps-script.zip`](https://github.com/gioguarin/socc-incident-drill-deck/raw/main/socc-drill-deck-apps-script.zip)
+- **Direct 2-File Bundle:** [Download `socc-drill-deck-apps-script.zip`](https://github.com/gioguarin/socc-incident-drill-deck/raw/main/socc-drill-deck-apps-script.zip) · [`.sha256`](./socc-drill-deck-apps-script.zip.sha256) · [`.sig` (Ed25519)](./socc-drill-deck-apps-script.zip.sig) · [`ALLOWED_SIGNERS`](./ALLOWED_SIGNERS)
+
+---
+
+## Verify Download Integrity & Signature
+
+Every release zip ships with both a **SHA-256 checksum** (`socc-drill-deck-apps-script.zip.sha256` / [`SHA256SUMS.txt`](./SHA256SUMS.txt)) and a **detached OpenSSH Ed25519 cryptographic signature** (`socc-drill-deck-apps-script.zip.sig`).
+
+- **Expected SHA-256 (`socc-drill-deck-apps-script.zip`):**
+  ```text
+  1d7133fc6c8a4f6b35af82961d59ba402460826c56e41a379fab2491ac96de88
+  ```
+- **Verify checksum (macOS / Linux / Windows PowerShell):**
+  ```bash
+  # macOS
+  shasum -a 256 -c socc-drill-deck-apps-script.zip.sha256
+
+  # Linux
+  sha256sum -c socc-drill-deck-apps-script.zip.sha256
+
+  # Windows (PowerShell)
+  (Get-FileHash socc-drill-deck-apps-script.zip -Algorithm SHA256).Hash
+  ```
+- **Verify detached Ed25519 signature (built-in OpenSSH on macOS, Linux, Windows 10/11):**
+  ```bash
+  ssh-keygen -Y verify -f ALLOWED_SIGNERS \
+    -I "gioguarin@users.noreply.github.com" \
+    -n file \
+    -s socc-drill-deck-apps-script.zip.sig \
+    < socc-drill-deck-apps-script.zip
+  ```
+  Expected output: `Good "file" signature for gioguarin@users.noreply.github.com with ED25519 key SHA256:TFylVF4UqumBWOZQVwJm8u2POpaFpEAIUL9GPZQHbCg`.
 
 ---
 
