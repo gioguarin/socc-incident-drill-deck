@@ -2209,6 +2209,18 @@ button {
   background: var(--accent-soft);
 }
 
+.preset-chip-admin {
+  border-color: color-mix(in srgb, var(--success) 48%, transparent);
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.preset-chip-admin:hover {
+  border-color: var(--success);
+  color: var(--text);
+  background: color-mix(in srgb, var(--success) 24%, transparent);
+}
+
 .prompt-form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2770,6 +2782,317 @@ button {
 }
 
 /* ==========================================================================
+   HOW TO PLAY STRIP, LIVE COACH HINT & INTERACTIVE SPOTLIGHT TOUR
+   ========================================================================== */
+
+.chip-btn-help {
+  border-color: color-mix(in srgb, var(--accent-bright) 42%, transparent);
+  color: var(--accent-bright);
+  background: var(--accent-soft);
+}
+
+.chip-btn-help:hover {
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+/* 3-Step Visual "How a Drill Works" Strip on Setup */
+.howto-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 8%, var(--surface)), var(--surface));
+  border-color: var(--border-strong);
+  flex-wrap: wrap;
+}
+
+.howto-steps {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.howto-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1 1 200px;
+  min-width: 185px;
+}
+
+.howto-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-strong);
+  color: var(--accent-bright);
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.howto-step strong {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.howto-step span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.38;
+  margin-top: 2px;
+}
+
+.howto-arrow {
+  color: var(--text-dim);
+  font-weight: 800;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.howto-demo-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Live Dynamic Coach Hint Strip in Active Drill */
+.coach-hint-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface-elevated));
+  border: 1px solid color-mix(in srgb, var(--accent-bright) 34%, transparent);
+  font-size: 0.79rem;
+  line-height: 1.38;
+  flex-wrap: wrap;
+}
+
+.coach-hint-bar.coach-alert {
+  background: color-mix(in srgb, var(--danger) 10%, var(--surface-elevated));
+  border-color: color-mix(in srgb, var(--danger) 48%, transparent);
+}
+
+.coach-hint-bar.coach-warn {
+  background: color-mix(in srgb, var(--warn) 10%, var(--surface-elevated));
+  border-color: color-mix(in srgb, var(--warn) 48%, transparent);
+}
+
+.coach-hint-bar.coach-ready {
+  background: color-mix(in srgb, var(--success) 10%, var(--surface-elevated));
+  border-color: color-mix(in srgb, var(--success) 48%, transparent);
+}
+
+.coach-hint-bar.coach-muted {
+  background: var(--surface-elevated);
+  border-color: var(--border);
+  padding: 7px 12px;
+}
+
+.coach-hint-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 180px;
+}
+
+.coach-tag {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.coach-alert .coach-tag {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+}
+
+.coach-warn .coach-tag {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 45%, transparent);
+}
+
+.coach-ready .coach-tag {
+  background: var(--success-bg);
+  color: var(--success);
+  border-color: color-mix(in srgb, var(--success) 45%, transparent);
+}
+
+.coach-hint-text {
+  color: var(--text);
+}
+
+.coach-muted .coach-hint-text {
+  color: var(--text-dim);
+  font-size: 0.74rem;
+}
+
+.coach-toggle-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 3px 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.coach-toggle-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--accent-bright);
+}
+
+/* Interactive Spotlight Walkthrough Overlay */
+.tour-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  pointer-events: auto;
+}
+
+.tour-backdrop {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+}
+
+.tour-spotlight-ring {
+  position: fixed;
+  border-radius: 14px;
+  border: 2.5px solid var(--accent-bright);
+  box-shadow: 0 0 0 9999px rgba(3, 7, 16, 0.74),
+              0 0 0 5px color-mix(in srgb, var(--accent-bright) 34%, transparent);
+  pointer-events: none;
+  transition: top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 251;
+}
+
+.tour-popover {
+  position: fixed;
+  z-index: 252;
+  width: min(410px, calc(100vw - 24px));
+  background: var(--surface);
+  border: 1.5px solid var(--accent-bright);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.62);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: fadeSlideIn 0.2s ease;
+}
+
+.tour-popover-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tour-step-badge {
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+  border: 1px solid var(--border-strong);
+}
+
+.tour-skip-btn {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.tour-skip-btn:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.tour-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.tour-body {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.tour-body strong {
+  color: var(--text);
+}
+
+.tour-extra-action {
+  padding-top: 2px;
+}
+
+.tour-popover-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.tour-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tour-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.tour-dot.active {
+  background: var(--accent-bright);
+  transform: scale(1.25);
+}
+
+/* ==========================================================================
    ANIMATIONS
    ========================================================================== */
 
@@ -2851,6 +3174,12 @@ button {
     flex-direction: column;
     align-items: flex-start;
   }
+  .howto-arrow {
+    display: none;
+  }
+  .howto-demo-btn {
+    width: 100%;
+  }
   .aar-shift-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2896,6 +3225,9 @@ button {
       </div>
 
       <div class="topbar-right">
+        <button type="button" id="how-to-play-btn" class="chip-btn chip-btn-help" title="Launch interactive step-by-step walkthrough">
+          ? How to Play
+        </button>
         <button type="button" id="top-seed-btn" class="chip-btn mono" title="Click to copy active Drill Seed ID">
           <span class="chip-label">SEED</span>
           <span id="top-seed-value">----</span>
@@ -2947,9 +3279,41 @@ button {
         </div>
       </div>
 
+      <!-- 3-Step Quick Visual "How a Drill Works" Strip -->
+      <div id="setup-howto-strip" class="howto-strip panel" aria-label="How a Drill Works">
+        <div class="howto-steps">
+          <div class="howto-step">
+            <span class="howto-step-num mono">1</span>
+            <div>
+              <strong>Read Alert &amp; Telemetry</strong>
+              <span>Start with the opening P1 alert and scan telemetry clues for the active threat.</span>
+            </div>
+          </div>
+          <span class="howto-arrow mono" aria-hidden="true">→</span>
+          <div class="howto-step">
+            <span class="howto-step-num mono">2</span>
+            <div>
+              <strong>Play Investigate / Contain / Comms</strong>
+              <span>Investigate clues first, contain the threat &amp; twists, and brief the bridge when Trust drops.</span>
+            </div>
+          </div>
+          <span class="howto-arrow mono" aria-hidden="true">→</span>
+          <div class="howto-step">
+            <span class="howto-step-num mono">3</span>
+            <div>
+              <strong>Call Out Root Cause</strong>
+              <span>Name the Entry Vector &amp; Active Pivot to close the shift and earn your AAR grade.</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" id="guided-demo-btn" class="btn btn-accent-outline btn-sm howto-demo-btn">
+          Try Guided Demo Drill →
+        </button>
+      </div>
+
       <div class="setup-grid">
         <!-- Step 1: Product Stack -->
-        <div class="panel setup-panel-wide">
+        <div id="setup-stack-panel" class="panel setup-panel-wide">
           <div class="panel-header">
             <div>
               <span class="step-tag mono">01 · ENVIRONMENT</span>
@@ -3095,7 +3459,7 @@ button {
               <span class="guide-num mono">03</span>
               <h3>Run Together or 100% Offline</h3>
               <p>
-                Share a <strong>Drill Seed ID</strong> (or export a custom pack <code>.json</code>) so your whole team runs the exact same incident side-by-side. Fork the MIT-licensed static files to host internally or launch locally via <code>Google Apps Script or open Index.html directly</code>.
+                Share a <strong>Drill Seed ID</strong> (or export a custom pack <code>.json</code>) so your whole team runs the exact same incident side-by-side. Open the standalone <code>Index.html</code> directly offline or deploy the 2-file Google Apps Script kit (<code>Code.gs</code> + <code>Index.html</code>) in your own workspace.
               </p>
             </div>
           </div>
@@ -3116,7 +3480,7 @@ button {
           <div id="guide-templates-grid" class="guide-templates-grid"></div>
 
           <div class="guide-offline-bar mono">
-            <span><strong>OFFLINE PORTABILITY:</strong> Zero external CDN/npm dependencies. Download the standalone shell below, open <code>index.html</code> locally, or run <code>Google Apps Script or open Index.html directly</code> for instant air-gapped team drills.</span>
+            <span><strong>OFFLINE PORTABILITY:</strong> Zero external CDN/npm dependencies. Double-click <code>Index.html</code> locally for instant air-gapped drills, host the static files anywhere, or deploy the 2-file Google Apps Script bundle (<code>Code.gs</code> + <code>Index.html</code>).</span>
           </div>
 
           <div class="guide-sheets-card">
@@ -3124,22 +3488,25 @@ button {
               <div>
                 <div class="pack-step-row">
                   <span class="step-tag mono">DOWNLOADABLE SHELL · GOOGLE SHEETS BRIDGE</span>
-                  <span class="offline-pill mono">NO BACKEND REQUIRED</span>
+                  <span class="offline-pill mono">2-FILE APPS SCRIPT KIT</span>
                 </div>
                 <h3>Download Your Own Offline Shell &amp; Hook Up Google Sheets (Apps Script)</h3>
                 <p class="panel-sub" style="margin-bottom:0;">
-                  Grab the complete standalone static shell (including <code>apps-script/Code.gs</code>) so your team can edit cards in a spreadsheet and pull live scenario packs with zero server setup.
+                  Grab the standalone 2-file bundle (<code>Code.gs</code> + <code>Index.html</code>) from GitHub so your team can edit cards in a Google Sheet and run live drills with zero server setup.
                 </p>
               </div>
               <div class="guide-sheets-actions">
-                <a id="guide-download-shell-btn" href="https://github.com/gioguarin/socc-incident-drill-deck" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                  View 2-File Repo on GitHub ↗
+                <a id="guide-download-shell-btn" href="https://github.com/gioguarin/socc-incident-drill-deck/raw/main/socc-drill-deck-apps-script.zip" download="socc-drill-deck-apps-script.zip" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
+                  Download Apps Script Kit (.zip)
                 </a>
                 <button type="button" id="guide-copy-codegs-btn" class="btn btn-accent-outline btn-sm">
                   Copy Code.gs
                 </button>
-                <a href="https://github.com/gioguarin/socc-incident-drill-deck/blob/main/Code.gs" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-                  View Code.gs on GitHub ↗
+                <a href="https://github.com/gioguarin/socc-incident-drill-deck/blob/main/Code.gs" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+                  View Code.gs
+                </a>
+                <a href="https://github.com/gioguarin/socc-incident-drill-deck" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+                  GitHub Repo
                 </a>
               </div>
             </div>
@@ -3161,7 +3528,7 @@ button {
          ===================================================================== -->
     <section id="view-drill" class="view-section" aria-label="Active Incident Response Console">
       <!-- Top Telemetry & 3 Live Gauges HUD -->
-      <div class="hud-grid">
+      <div id="drill-hud-grid" class="hud-grid">
         <div class="gauge-card">
           <div class="gauge-top">
             <span class="gauge-label">Service Availability</span>
@@ -3245,7 +3612,7 @@ button {
         <!-- LEFT COLUMN: Bridge Persona + D20 Banner + Intel + Live Timeline -->
         <div class="drill-left">
           <!-- Stakeholder Bridge Card -->
-          <div class="panel bridge-panel">
+          <div id="bridge-panel" class="panel bridge-panel">
             <div class="bridge-header">
               <div class="bridge-identity">
                 <div id="bridge-avatar" class="bridge-avatar mono">EV</div>
@@ -3293,7 +3660,7 @@ button {
           </div>
 
           <!-- Live Incident Timeline -->
-          <div class="panel timeline-panel">
+          <div id="timeline-panel" class="panel timeline-panel">
             <div class="timeline-header">
               <span class="panel-mini-title mono">LIVE INCIDENT TELEMETRY TIMELINE</span>
               <span class="timeline-hint mono">RFC-5737 SANITIZED</span>
@@ -3304,7 +3671,7 @@ button {
 
         <!-- RIGHT COLUMN: Tactical Responder Procedure Deck -->
         <aside class="drill-right" aria-label="Responder Procedure Deck">
-          <div class="panel deck-panel">
+          <div id="deck-panel" class="panel deck-panel">
             <div class="deck-header">
               <div>
                 <span class="step-tag mono">RESPONDER SEAT</span>
@@ -3313,6 +3680,19 @@ button {
               <button type="button" id="open-callout-btn" class="btn btn-accent-outline btn-sm" title="Declare exact Entry Vector and Active Pivot for bonus score">
                 Call Root Cause
                 <span id="callout-btn-badge" class="callout-badge mono">+15</span>
+              </button>
+            </div>
+
+            <!-- Live Dynamic Coach Hint Strip -->
+            <div id="coach-hint-bar" class="coach-hint-bar" aria-live="polite">
+              <div class="coach-hint-left">
+                <span class="coach-tag mono">COACH</span>
+                <span id="coach-hint-text" class="coach-hint-text">
+                  Start here: Read the opening alert on the left, then play an <strong>Investigate</strong> card to uncover the entry vector.
+                </span>
+              </div>
+              <button type="button" id="coach-toggle-btn" class="coach-toggle-btn mono" title="Toggle live tactical coach hints">
+                Coach Hints: ON
               </button>
             </div>
 
@@ -3556,7 +3936,7 @@ button {
           Customize optional hints below, copy the prompt into Gemini, and paste Gemini's JSON reply straight back into the <strong>Upload / Paste JSON</strong> tab.
         </p>
 
-        <div class="preset-row" aria-label="Quick Theme Presets">
+        <div id="gemini-preset-row" class="preset-row" aria-label="Quick Theme Presets">
           <span class="mono preset-label">PRESETS:</span>
           <button type="button" class="preset-chip" data-preset-topic="Kubernetes supply chain compromise, container escape, and edge API abuse" data-preset-industry="Cloud-Native SaaS Platform">K8s &amp; Supply Chain</button>
           <button type="button" class="preset-chip" data-preset-topic="Real-time settlement API fraud, OAuth token replay, and L7 DDoS" data-preset-industry="Global FinTech &amp; Payments">FinTech API &amp; Fraud</button>
@@ -3620,6 +4000,32 @@ button {
           <span class="mono footer-note">Saved locally in this browser · Export anytime to share .json</span>
           <button type="button" id="studio-add-new-btn" class="btn btn-accent-outline btn-sm">+ Import Another Pack</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       INTERACTIVE SPOTLIGHT WALKTHROUGH OVERLAY
+       ===================================================================== -->
+  <div id="tour-overlay" class="tour-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+    <div id="tour-backdrop" class="tour-backdrop"></div>
+    <div id="tour-spotlight-ring" class="tour-spotlight-ring" aria-hidden="true"></div>
+    <div id="tour-popover" class="tour-popover">
+      <div class="tour-popover-top">
+        <span id="tour-step-badge" class="tour-step-badge mono">STEP 1 OF 5</span>
+        <button type="button" id="tour-skip-btn" class="tour-skip-btn mono">Got it / Skip</button>
+      </div>
+      <h3 id="tour-title" class="tour-title">Welcome to the Incident Console</h3>
+      <p id="tour-body" class="tour-body"></p>
+      <div id="tour-extra-action" class="tour-extra-action hidden">
+        <button type="button" id="tour-demo-btn" class="btn btn-accent-outline btn-sm">
+          Try Guided Demo Drill →
+        </button>
+      </div>
+      <div class="tour-popover-footer">
+        <button type="button" id="tour-prev-btn" class="btn btn-secondary btn-sm">← Back</button>
+        <div id="tour-dots" class="tour-dots" aria-hidden="true"></div>
+        <button type="button" id="tour-next-btn" class="btn btn-primary btn-sm">Next →</button>
       </div>
     </div>
   </div>
@@ -6205,6 +6611,7 @@ button {
       name: adminOverlay.name,
       shortLabel: adminOverlay.shortLabel,
       description: adminOverlay.description,
+      presets: adminOverlay.presets.slice(),
       counts: {
         vectors: adminOverlay.vectors.length,
         pivots: adminOverlay.pivots.length,
@@ -6315,11 +6722,24 @@ button {
       }
     }
 
+    const adminPresets = Array.isArray(rawAdminPack.presets)
+      ? rawAdminPack.presets.filter(function (pr) {
+          return pr && typeof pr === 'object' && normalizeString(pr.label) && normalizeString(pr.topic);
+        }).map(function (pr) {
+          return {
+            label: normalizeString(pr.label),
+            topic: normalizeString(pr.topic),
+            industry: normalizeString(pr.industry)
+          };
+        })
+      : [];
+
     adminOverlay = {
       packId: validated.pack.packId,
       name: validated.pack.name,
       shortLabel: normalizeString(rawAdminPack.shortLabel) || 'Admin Deck',
       description: validated.pack.description,
+      presets: adminPresets,
       vectors: validated.pack.vectors,
       pivots: validated.pack.pivots,
       personas: validated.pack.personas,
@@ -6878,6 +7298,8 @@ button {
   const THEME_KEY = 'socc_drill_theme_v1';
   const SFX_KEY = 'socc_drill_sfx_v1';
   const SHEET_URL_KEY = 'socc_drill_sheet_url_v1';
+  const TOUR_SEEN_KEY = 'socc_drill_tour_seen_v1';
+  const COACH_KEY = 'socc_drill_coach_v1';
   const ADMIN_SSO_URL = '';
 
   const uiState = {
@@ -6888,6 +7310,9 @@ button {
     selectedPackId: 'all',
     adminAuth: { authenticated: false, user: null },
     dispatchHighlightTimer: null,
+    activeView: 'setup',
+    coachHintsEnabled: true,
+    tour: { active: false, mode: 'drill', stepIdx: 0, steps: [] },
     studioTab: 'import',
     parseDebounceTimer: null,
     deckFilter: 'all',
@@ -6907,6 +7332,7 @@ button {
   const dom = {
     // Top bar
     shiftStatusPill: document.getElementById('shift-status-pill'),
+    howToPlayBtn: document.getElementById('how-to-play-btn'),
     topSeedBtn: document.getElementById('top-seed-btn'),
     topSeedValue: document.getElementById('top-seed-value'),
     topPacksBtn: document.getElementById('top-packs-btn'),
@@ -6927,6 +7353,9 @@ button {
     viewAar: document.getElementById('view-aar'),
 
     // Setup
+    setupHowtoStrip: document.getElementById('setup-howto-strip'),
+    guidedDemoBtn: document.getElementById('guided-demo-btn'),
+    setupStackPanel: document.getElementById('setup-stack-panel'),
     setupStatDrills: document.getElementById('setup-stat-drills'),
     setupStatStreak: document.getElementById('setup-stat-streak'),
     setupStatGrade: document.getElementById('setup-stat-grade'),
@@ -6956,6 +7385,7 @@ button {
     launchPackPill: document.getElementById('launch-pack-pill'),
 
     // Drill HUD
+    drillHudGrid: document.getElementById('drill-hud-grid'),
     hudAvailValue: document.getElementById('hud-avail-value'),
     hudAvailBar: document.getElementById('hud-avail-bar'),
     hudTrustValue: document.getElementById('hud-trust-value'),
@@ -6979,6 +7409,7 @@ button {
     activeTwistDesc: document.getElementById('active-twist-desc'),
 
     // Bridge Persona
+    bridgePanel: document.getElementById('bridge-panel'),
     bridgeAvatar: document.getElementById('bridge-avatar'),
     bridgePersonaName: document.getElementById('bridge-persona-name'),
     bridgePersonaRole: document.getElementById('bridge-persona-role'),
@@ -6995,9 +7426,14 @@ button {
 
     // Intel & Timeline
     intelChipsWrap: document.getElementById('intel-chips-wrap'),
+    timelinePanel: document.getElementById('timeline-panel'),
     timelineFeed: document.getElementById('timeline-feed'),
 
     // Deck
+    deckPanel: document.getElementById('deck-panel'),
+    coachHintBar: document.getElementById('coach-hint-bar'),
+    coachHintText: document.getElementById('coach-hint-text'),
+    coachToggleBtn: document.getElementById('coach-toggle-btn'),
     deckFilterTabs: document.getElementById('deck-filter-tabs'),
     openCalloutBtn: document.getElementById('open-callout-btn'),
     calloutBtnBadge: document.getElementById('callout-btn-badge'),
@@ -7053,6 +7489,7 @@ button {
     studioSampleBtn: document.getElementById('studio-sample-btn'),
     packClearBtn: document.getElementById('pack-clear-btn'),
     packImportBtn: document.getElementById('pack-import-btn'),
+    geminiPresetRow: document.getElementById('gemini-preset-row'),
     geminiTopicInput: document.getElementById('gemini-topic-input'),
     geminiIndustryInput: document.getElementById('gemini-industry-input'),
     geminiToneSelect: document.getElementById('gemini-tone-select'),
@@ -7064,6 +7501,21 @@ button {
     studioCopyPromptBtn: document.getElementById('studio-copy-prompt-btn'),
     studioSavedList: document.getElementById('studio-saved-list'),
     studioAddNewBtn: document.getElementById('studio-add-new-btn'),
+
+    // Interactive Spotlight Tour
+    tourOverlay: document.getElementById('tour-overlay'),
+    tourBackdrop: document.getElementById('tour-backdrop'),
+    tourSpotlightRing: document.getElementById('tour-spotlight-ring'),
+    tourPopover: document.getElementById('tour-popover'),
+    tourStepBadge: document.getElementById('tour-step-badge'),
+    tourSkipBtn: document.getElementById('tour-skip-btn'),
+    tourTitle: document.getElementById('tour-title'),
+    tourBody: document.getElementById('tour-body'),
+    tourExtraAction: document.getElementById('tour-extra-action'),
+    tourDemoBtn: document.getElementById('tour-demo-btn'),
+    tourPrevBtn: document.getElementById('tour-prev-btn'),
+    tourDots: document.getElementById('tour-dots'),
+    tourNextBtn: document.getElementById('tour-next-btn'),
 
     // Toast
     toastEl: document.getElementById('toast-el')
@@ -7223,10 +7675,30 @@ button {
    * 4. THEME & VIEW SWITCHING
    * ========================================================================= */
 
+  function readSharedThemeCookie() {
+    try {
+      const m = document.cookie.match(/(?:^|;\s*)gio_theme=(dark|light)(?:;|$)/);
+      return m ? m[1] : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeSharedThemeCookie(clean) {
+    try {
+      const host = location.hostname || '';
+      const isGio = host === 'gioguarin.com' || host.endsWith('.gioguarin.com');
+      const domPart = isGio ? '; Domain=.gioguarin.com' : '';
+      const secPart = location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = 'gio_theme=' + clean + '; Path=/' + domPart + '; Max-Age=31536000; SameSite=Lax' + secPart;
+    } catch (e) {}
+  }
+
   function applyTheme(theme) {
     const clean = theme === 'light' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', clean);
     dom.themeToggleLabel.textContent = clean === 'dark' ? 'Light' : 'Dark';
+    writeSharedThemeCookie(clean);
     try {
       localStorage.setItem(THEME_KEY, clean);
     } catch (e) {}
@@ -7234,12 +7706,27 @@ button {
 
   function initPreferences() {
     try {
+      let initialTheme = null;
+      try {
+        const u = new URL(window.location.href);
+        const q = u.searchParams.get('theme');
+        if (q === 'light' || q === 'dark') {
+          initialTheme = q;
+          u.searchParams.delete('theme');
+          window.history.replaceState({}, '', u.toString());
+        }
+      } catch (_u) {}
+      const cookieTheme = readSharedThemeCookie();
       const savedTheme = localStorage.getItem(THEME_KEY);
-      applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+      applyTheme(initialTheme || cookieTheme || (savedTheme === 'light' ? 'light' : 'dark'));
       const savedSfx = localStorage.getItem(SFX_KEY);
       if (savedSfx === 'off') {
         uiState.sfxEnabled = false;
         dom.soundToggleLabel.textContent = 'SFX: OFF';
+      }
+      const savedCoach = localStorage.getItem(COACH_KEY);
+      if (savedCoach === 'off') {
+        uiState.coachHintsEnabled = false;
       }
     } catch (e) {
       applyTheme('dark');
@@ -7247,6 +7734,8 @@ button {
   }
 
   function switchView(viewName) {
+    uiState.activeView = viewName;
+    closeTour(false);
     dom.viewSetup.classList.toggle('active', viewName === 'setup');
     dom.viewDrill.classList.toggle('active', viewName === 'drill');
     dom.viewAar.classList.toggle('active', viewName === 'aar');
@@ -7712,7 +8201,7 @@ button {
 
   function copyAppsScriptCode() {
     if (typeof fetch !== 'function') {
-      showToast('Use "Download Code.gs" or open apps-script/Code.gs locally.');
+      showToast('Open "View Code.gs" on GitHub or copy Code.gs from the downloaded kit.');
       return;
     }
     fetch('./apps-script/Code.gs')
@@ -7725,7 +8214,7 @@ button {
         playSfx('click');
       })
       .catch(function () {
-        showToast('Use "Download Code.gs" or open apps-script/Code.gs from your offline shell folder.');
+        showToast('Click "View Code.gs" to open it on GitHub, or copy Code.gs from the downloaded kit.');
       });
   }
 
@@ -7852,6 +8341,33 @@ button {
       });
   }
 
+  function renderAdminPromptPresets() {
+    if (!dom.geminiPresetRow) return;
+    dom.geminiPresetRow.querySelectorAll('.preset-chip-admin').forEach(function (el) {
+      el.remove();
+    });
+    if (!Engine.hasAdminOverlay()) return;
+    const info = Engine.getAdminOverlayInfo();
+    if (!info || !Array.isArray(info.presets) || info.presets.length === 0) return;
+
+    const labelEl = dom.geminiPresetRow.querySelector('.preset-label');
+    const frag = document.createDocumentFragment();
+    info.presets.forEach(function (pr) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'preset-chip preset-chip-admin';
+      btn.setAttribute('data-preset-topic', pr.topic || '');
+      btn.setAttribute('data-preset-industry', pr.industry || '');
+      btn.textContent = pr.label;
+      frag.appendChild(btn);
+    });
+    if (labelEl && labelEl.nextSibling) {
+      dom.geminiPresetRow.insertBefore(frag, labelEl.nextSibling);
+    } else {
+      dom.geminiPresetRow.appendChild(frag);
+    }
+  }
+
   function renderAdminAuthControls() {
     const isAdmin = Boolean(uiState.adminAuth && uiState.adminAuth.authenticated);
     if (dom.adminSsoBtn) dom.adminSsoBtn.classList.toggle('hidden', isAdmin);
@@ -7891,6 +8407,7 @@ button {
             uiState.deckMode = 'admin';
             renderProductSelector();
             renderDeckSourceUI();
+            renderAdminPromptPresets();
             renderGuidePromptTemplates();
             updateGeminiPromptPreview();
             showToast('Admin overlay hydrated: ' + (applied.info ? applied.info.name : 'Active'));
@@ -7912,6 +8429,7 @@ button {
       renderAdminAuthControls();
       renderProductSelector();
       renderDeckSourceUI();
+      renderAdminPromptPresets();
       renderGuidePromptTemplates();
       updateGeminiPromptPreview();
       clearDispatchReadyHighlight();
@@ -7972,10 +8490,245 @@ button {
   }
 
   /* =========================================================================
+   * 5C. LIVE COACH HINT STRIP & INTERACTIVE SPOTLIGHT WALKTHROUGH TOUR
+   * ========================================================================= */
+
+  function hasSeenDrillTour() {
+    try {
+      return localStorage.getItem(TOUR_SEEN_KEY) === '1';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function markDrillTourSeen() {
+    try {
+      localStorage.setItem(TOUR_SEEN_KEY, '1');
+    } catch (e) {}
+  }
+
+  function renderCoachHint(state) {
+    if (!dom.coachHintBar || !dom.coachHintText || !dom.coachToggleBtn) return;
+
+    dom.coachToggleBtn.textContent = uiState.coachHintsEnabled ? 'Coach Hints: ON' : 'Coach Hints: OFF';
+    dom.coachHintBar.classList.remove('coach-alert', 'coach-warn', 'coach-ready', 'coach-muted');
+
+    if (!uiState.coachHintsEnabled) {
+      dom.coachHintBar.classList.add('coach-muted');
+      dom.coachHintText.textContent = 'Coach hints paused — click to re-enable live tactical guidance.';
+      return;
+    }
+
+    if (!state || state.status !== 'active') {
+      dom.coachHintBar.classList.add('coach-ready');
+      dom.coachHintText.innerHTML = 'Drill complete! Review your <strong>After-Action Report</strong> to inspect every layer.';
+      return;
+    }
+
+    const m = state.milestones;
+    if (state.activeTwists.length > 0) {
+      dom.coachHintBar.classList.add('coach-alert');
+      dom.coachHintText.innerHTML = '<strong>Mid-incident Twist active!</strong> Read the red Twist banner above and play a matching response card before SLA gauges drain.';
+    } else if (state.trust <= 45) {
+      dom.coachHintBar.classList.add('coach-warn');
+      dom.coachHintText.innerHTML = '<strong>Stakeholder Trust is dropping!</strong> Play a <strong>Comms</strong> card to brief the bridge and stabilize SLA trust.';
+    } else if (!m.vectorIdentified && !m.pivotUncovered) {
+      dom.coachHintText.innerHTML = '<strong>Start here:</strong> Read the opening alert on the left, then play an <strong>Investigate</strong> card to uncover the entry vector.';
+    } else if (m.vectorIdentified && !state.vectorMitigated) {
+      dom.coachHintText.innerHTML = '<strong>Clue logged!</strong> Play a matching <strong>Contain</strong> card to stop the primary attack, or keep investigating for the hidden pivot.';
+    } else if (!m.pivotUncovered) {
+      dom.coachHintText.innerHTML = '<strong>Primary layer addressed:</strong> Play an <strong>Investigate</strong> card to uncover the hidden active pivot before it drains availability.';
+    } else if (!state.pivotMitigated && !state.rootCauseCorrect) {
+      dom.coachHintText.innerHTML = '<strong>Active pivot exposed!</strong> Play a matching <strong>Contain</strong> card to neutralize it—or open <strong>Call Root Cause</strong> to lock in your diagnosis.';
+    } else if (!state.rootCauseCalled) {
+      dom.coachHintBar.classList.add('coach-ready');
+      dom.coachHintText.innerHTML = '<strong>Threats contained!</strong> Open <strong>Call Root Cause</strong> above to name the entry vector &amp; pivot for +15 bonus and finish the shift.';
+    } else {
+      dom.coachHintBar.classList.add('coach-ready');
+      dom.coachHintText.innerHTML = '<strong>Final stretch:</strong> Keep telemetry green and clear any remaining twist to lock in full containment.';
+    }
+  }
+
+  function getTourStepsForMode(mode) {
+    if (mode === 'setup') {
+      return [
+        {
+          target: dom.setupHowtoStrip,
+          title: 'How Every Incident Drill Works',
+          body: 'Each run generates a hidden 4-layer incident. <strong>1)</strong> Read the opening P1 alert &amp; telemetry, <strong>2)</strong> play Investigate, Contain, and Comms procedure cards, and <strong>3)</strong> call out the exact Root Cause to close the shift.',
+          showDemoCta: true
+        },
+        {
+          target: dom.setupStackPanel,
+          title: 'Choose Your Active Defense Stack',
+          body: 'Pick 1 to 5 defense domains. Hidden attack vectors, lateral pivots, mid-shift twists, and your responder cards adapt dynamically—and you can load custom <strong>Gemini</strong> or <strong>Google Sheets</strong> packs right below.',
+          showDemoCta: false
+        },
+        {
+          target: dom.setupLaunchPanel,
+          title: 'Fresh Seed & Instant Dispatch',
+          body: 'Every shift uses a fresh cryptographic <strong>Drill Seed</strong> you can share with teammates. Hit <strong>Launch Incident Drill</strong>—or try the 60-second Guided Demo Drill to walk through the live console step by step!',
+          showDemoCta: true
+        }
+      ];
+    }
+
+    return [
+      {
+        target: dom.timelinePanel,
+        title: '1. Start Here: Opening Alert & Telemetry',
+        body: 'Begin every shift by reading the <strong>SEV-1 INTAKE</strong> opening alert and scanning this live telemetry feed for concrete forensic clues—traffic spikes, JA4 fingerprints, auth anomalies, or origin bypasses.',
+        showDemoCta: false
+      },
+      {
+        target: dom.drillHudGrid,
+        title: '2. Track SLA Gauges, Milestones & Clock',
+        body: 'Watch <strong>Service Availability</strong>, <strong>Stakeholder Trust/SLA</strong>, the <strong>4 Containment Milestones</strong>, and the <strong>Shift Clock</strong>. Every turn ticks down SLA health while active threats or twists stay uncontained.',
+        showDemoCta: false
+      },
+      {
+        target: dom.bridgePanel,
+        title: '3. Read the Stakeholder Bridge',
+        body: 'Follow your bridge stakeholder\'s live updates to spot false-positive warnings, executive escalation pressure, and urgency signals. If Trust drops or execs join, stabilize the bridge before SLA collapses.',
+        showDemoCta: false
+      },
+      {
+        target: dom.deckPanel,
+        title: '4. Pick Procedure Cards (Investigate → Contain → Comms)',
+        body: 'Cards are color-coded by role: play <strong>Investigate</strong> (blue) first to uncover hidden clues, <strong>Contain</strong> (amber) to stop confirmed attacks &amp; twists, and <strong>Comms</strong> (purple) to restore Trust. Matching your product stack &amp; confirmed threat adds <strong>+3 to +5 Smart Synergy</strong> on the D20 execution roll!',
+        showDemoCta: false
+      },
+      {
+        target: dom.openCalloutBtn,
+        title: '5. Submit Your Root-Cause Callout',
+        body: 'Once your telemetry confirms both the hidden <strong>Entry Vector</strong> and <strong>Active Pivot</strong>, click <strong>Call Root Cause</strong> (free action, zero turns used!) to lock in your diagnosis for a <strong>+15 AAR bonus</strong> and wrap up the shift.',
+        showDemoCta: false
+      }
+    ];
+  }
+
+  function positionTourOverlay() {
+    if (!uiState.tour.active) return;
+    const step = uiState.tour.steps[uiState.tour.stepIdx];
+    if (!step || !step.target) return;
+
+    const rect = step.target.getBoundingClientRect();
+    const pad = 8;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+
+    const top = Math.max(8, rect.top - pad);
+    const left = Math.max(8, rect.left - pad);
+    const width = Math.min(vw - 16, rect.width + pad * 2);
+    const height = Math.min(vh - 16, rect.height + pad * 2);
+
+    dom.tourSpotlightRing.style.top = top + 'px';
+    dom.tourSpotlightRing.style.left = left + 'px';
+    dom.tourSpotlightRing.style.width = Math.max(40, width) + 'px';
+    dom.tourSpotlightRing.style.height = Math.max(36, height) + 'px';
+
+    // Measure popover to place it cleanly without clipping
+    const popRect = dom.tourPopover.getBoundingClientRect();
+    const popW = popRect.width || Math.min(410, vw - 24);
+    const popH = popRect.height || 230;
+    const gap = 14;
+
+    let popTop;
+    let popLeft = Math.max(12, Math.min(vw - popW - 12, left + (width - popW) / 2));
+
+    if (top + height + gap + popH <= vh - 12) {
+      // Below target
+      popTop = top + height + gap;
+    } else if (top - gap - popH >= 12) {
+      // Above target
+      popTop = top - gap - popH;
+    } else if (left + width + gap + popW <= vw - 12) {
+      // Right of target
+      popLeft = left + width + gap;
+      popTop = Math.max(12, Math.min(vh - popH - 12, top));
+    } else if (left - gap - popW >= 12) {
+      // Left of target
+      popLeft = left - gap - popW;
+      popTop = Math.max(12, Math.min(vh - popH - 12, top));
+    } else {
+      // Dock cleanly near bottom center
+      popTop = Math.max(12, vh - popH - 16);
+      popLeft = Math.max(12, (vw - popW) / 2);
+    }
+
+    dom.tourPopover.style.top = Math.round(popTop) + 'px';
+    dom.tourPopover.style.left = Math.round(popLeft) + 'px';
+  }
+
+  function renderTourStep() {
+    if (!uiState.tour.active) return;
+    const steps = uiState.tour.steps;
+    const idx = uiState.tour.stepIdx;
+    const step = steps[idx];
+    if (!step) {
+      closeTour(true);
+      return;
+    }
+
+    dom.tourStepBadge.textContent = 'STEP ' + (idx + 1) + ' OF ' + steps.length;
+    dom.tourTitle.textContent = step.title;
+    dom.tourBody.innerHTML = step.body;
+    dom.tourExtraAction.classList.toggle('hidden', !step.showDemoCta);
+
+    dom.tourPrevBtn.disabled = idx === 0;
+    dom.tourNextBtn.textContent = (idx === steps.length - 1) ? 'Finish Tour ✓' : 'Next →';
+
+    dom.tourDots.innerHTML = steps.map(function (_s, i) {
+      return '<span class="tour-dot' + (i === idx ? ' active' : '') + '"></span>';
+    }).join('');
+
+    if (step.target && typeof step.target.scrollIntoView === 'function') {
+      step.target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    positionTourOverlay();
+    setTimeout(positionTourOverlay, 240);
+  }
+
+  function startTour(mode) {
+    const steps = getTourStepsForMode(mode).filter(function (s) { return Boolean(s.target); });
+    if (steps.length === 0) return;
+
+    closeCalloutModal();
+    closeShiftLogModal();
+    closePackStudioModal();
+
+    uiState.tour = {
+      active: true,
+      mode: mode,
+      stepIdx: 0,
+      steps: steps
+    };
+    dom.tourOverlay.classList.remove('hidden');
+    renderTourStep();
+  }
+
+  function closeTour(markSeen) {
+    if (markSeen && uiState.tour.mode === 'drill') {
+      markDrillTourSeen();
+    }
+    uiState.tour.active = false;
+    if (dom.tourOverlay) {
+      dom.tourOverlay.classList.add('hidden');
+    }
+  }
+
+  function launchGuidedDemoDrill() {
+    closeTour(false);
+    uiState.coachHintsEnabled = true;
+    try { localStorage.setItem(COACH_KEY, 'on'); } catch (e) {}
+    startDrill(null, true);
+  }
+
+  /* =========================================================================
    * 6. LAUNCH & RENDER ACTIVE TACTICAL DRILL CONSOLE
    * ========================================================================= */
 
-  function startDrill(overrideSeed) {
+  function startDrill(overrideSeed, forceTour) {
     clearDispatchReadyHighlight();
     const chosenSeed = (overrideSeed || dom.seedInput.value || '').trim().toUpperCase() || Engine.generateDrillSeed();
     dom.seedInput.value = chosenSeed;
@@ -8011,6 +8764,14 @@ button {
     renderDrillConsole();
     switchView('drill');
     playSfx('click');
+
+    if (forceTour || !hasSeenDrillTour()) {
+      setTimeout(function () {
+        if (uiState.activeView === 'drill') {
+          startTour('drill');
+        }
+      }, 260);
+    }
   }
 
   function setGaugeBar(el, pct, defaultClass) {
@@ -8139,7 +8900,8 @@ button {
       );
     }).join('');
 
-    // 9. Responder Procedure Deck
+    // 9. Dynamic Live Coach Hint & Responder Procedure Deck
+    renderCoachHint(s);
     renderProcedureDeck();
   }
 
@@ -8488,6 +9250,71 @@ button {
 
   function bindEvents() {
     // Top bar
+    if (dom.howToPlayBtn) {
+      dom.howToPlayBtn.addEventListener('click', function () {
+        playSfx('click');
+        if (uiState.activeView === 'drill' && uiState.drill) {
+          startTour('drill');
+        } else {
+          if (uiState.activeView !== 'setup') switchView('setup');
+          startTour('setup');
+        }
+      });
+    }
+
+    if (dom.guidedDemoBtn) {
+      dom.guidedDemoBtn.addEventListener('click', launchGuidedDemoDrill);
+    }
+
+    if (dom.tourDemoBtn) {
+      dom.tourDemoBtn.addEventListener('click', launchGuidedDemoDrill);
+    }
+
+    if (dom.coachToggleBtn) {
+      dom.coachToggleBtn.addEventListener('click', function () {
+        uiState.coachHintsEnabled = !uiState.coachHintsEnabled;
+        try { localStorage.setItem(COACH_KEY, uiState.coachHintsEnabled ? 'on' : 'off'); } catch (e) {}
+        renderCoachHint(uiState.drill);
+        playSfx('click');
+      });
+    }
+
+    // Spotlight Tour controls
+    if (dom.tourSkipBtn) {
+      dom.tourSkipBtn.addEventListener('click', function () {
+        closeTour(true);
+        playSfx('click');
+      });
+    }
+    if (dom.tourBackdrop) {
+      dom.tourBackdrop.addEventListener('click', function () {
+        closeTour(true);
+      });
+    }
+    if (dom.tourPrevBtn) {
+      dom.tourPrevBtn.addEventListener('click', function () {
+        if (uiState.tour.stepIdx > 0) {
+          uiState.tour.stepIdx -= 1;
+          renderTourStep();
+          playSfx('click');
+        }
+      });
+    }
+    if (dom.tourNextBtn) {
+      dom.tourNextBtn.addEventListener('click', function () {
+        if (uiState.tour.stepIdx < uiState.tour.steps.length - 1) {
+          uiState.tour.stepIdx += 1;
+          renderTourStep();
+          playSfx('click');
+        } else {
+          closeTour(true);
+          playSfx('success');
+        }
+      });
+    }
+    window.addEventListener('resize', positionTourOverlay);
+    window.addEventListener('scroll', positionTourOverlay, { passive: true });
+
     dom.themeToggleBtn.addEventListener('click', function () {
       const current = document.documentElement.getAttribute('data-theme');
       applyTheme(current === 'dark' ? 'light' : 'dark');
@@ -8880,9 +9707,10 @@ button {
       switchView('setup');
     });
 
-    // Global Escape key to dismiss modals
+    // Global Escape key to dismiss modals & spotlight tour
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
+        closeTour(true);
         closeCalloutModal();
         closeShiftLogModal();
         closePackStudioModal();
