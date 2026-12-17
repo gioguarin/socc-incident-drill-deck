@@ -14,7 +14,7 @@ Every release zip ships with both a **SHA-256 checksum** (`socc-drill-deck-apps-
 
 - **Expected SHA-256 (`socc-drill-deck-apps-script.zip`):**
   ```text
-  1d7133fc6c8a4f6b35af82961d59ba402460826c56e41a379fab2491ac96de88
+  b29a13b2101ea55de0a9f223a8f72d80762ef384ed9641600e9e354c9c032aeb
   ```
 - **Verify checksum (macOS / Linux / Windows PowerShell):**
   ```bash
@@ -63,6 +63,7 @@ Every release zip ships with both a **SHA-256 checksum** (`socc-drill-deck-apps-
 ## How to Use It
 
 - **Play directly from your Sheet:** Opening your Apps Script Web App URL automatically loads your Sheet's live cards into the drill deck — no copy-pasting or CORS headaches, even inside restricted corporate Google Workspaces.
+- **v2.2.1 Incident-First IR / SA Console & Gemini in Sheets:** Switch between **Incident Responder (IR)** triage and **Security Architect (SA)** containment seats, use **6 starter AI JSON prompt templates** (including **Two-Tier IR-to-SA**), or run `SOCC Drill Deck -> Gemini AI Generator` inside Google Sheets for 1-click Gemini API scenario row creation or zero-API-key Workspace `=AI()` / side-panel prompts.
 - **Generate cards with Gemini or any internal AI:** Open the **Offline Tabletop Guide** or **Pack Studio → Gemini Prompt Builder** inside the app to copy a structured prompt, run it in your approved AI tool, and paste or drop the JSON straight into your browser.
 - **Air-gapped / Sheet-only JSON export:** Inside Google Sheets, click **SOCC Drill Deck → Show / Copy Pack JSON** anytime to copy a validated JSON pack without deploying a Web App (or append `?format=json` to your deployed Web App URL).
 - **Zero-server offline play:** Download [`Index.html`](./Index.html) (or the [`.zip`](https://github.com/gioguarin/socc-incident-drill-deck/raw/main/socc-drill-deck-apps-script.zip)) and double-click `Index.html` in any modern browser — everything stays 100% local in your browser.

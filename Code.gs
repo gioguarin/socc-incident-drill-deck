@@ -23,9 +23,18 @@ var SHEET_NAMES = {
  * Adds the custom "SOCC Drill Deck" menu whenever the spreadsheet opens.
  */
 function onOpen() {
-  SpreadsheetApp.getUi()
-    .createMenu('SOCC Drill Deck')
+  var ui = SpreadsheetApp.getUi();
+  var geminiMenu = ui.createMenu('Gemini AI Generator')
+    .addItem('Generate Scenario Questions (API)', 'generateGeminiScenariosMenu')
+    .addItem('Gemini in Sheets Prompts (Zero API Key)', 'showGeminiSheetsPromptDialog')
+    .addSeparator()
+    .addItem('Set Gemini API Key (Script Properties)', 'setGeminiApiKeyPrompt')
+    .addItem('Clear Gemini API Key', 'clearGeminiApiKey');
+
+  ui.createMenu('SOCC Drill Deck')
     .addItem('Create Template Tabs', 'setupTemplateSheets')
+    .addSubMenu(geminiMenu)
+    .addSeparator()
     .addItem('Show / Copy Pack JSON', 'showPackJsonDialog')
     .addItem('Preview Pack Summary', 'showPackSummaryAlert')
     .addToUi();
@@ -359,6 +368,292 @@ function showPackSummaryAlert() {
     '- Custom Cards: ' + cardCount + '\n\n' +
     'Ready to publish via Deploy -> Web app or copy via "Show / Copy Pack JSON".'
   );
+}
+
+/* =========================================================================
+ * GEMINI IN GOOGLE SHEETS WORKFLOW (API GENERATOR + =AI() PROMPTS)
+ * ========================================================================= */
+
+/**
+ * Stores a Gemini API key in private Script Properties (never written into cells).
+ */
+function setGeminiApiKeyPrompt() {
+  var ui = SpreadsheetApp.getUi();
+  var resp = ui.prompt(
+    'Set Gemini API Key',
+    'Enter your Gemini API key (saved privately in Apps Script Properties, never stored in Sheet cells):',
+    ui.ButtonSet.OK_CANCEL
+  );
+  if (resp.getSelectedButton() !== ui.Button.OK) return;
+  var key = String(resp.getResponseText() || '').trim();
+  if (!key) {
+    ui.alert('No API key entered. Existing configuration unchanged.');
+    return;
+  }
+  PropertiesService.getScriptProperties().setProperty('GEMINI_API_KEY', key);
+  ui.alert('Gemini API key saved in Script Properties. You can now run "Gemini AI Generator -> Generate Scenario Questions (API)".');
+}
+
+function clearGeminiApiKey() {
+  PropertiesService.getScriptProperties().deleteProperty('GEMINI_API_KEY');
+  SpreadsheetApp.getUi().alert('Removed GEMINI_API_KEY from Script Properties.');
+}
+
+/**
+ * Calls the Gemini Interactions API (gemini-3.8-flash) to generate valid SOC drill scenarios
+ * and escalation questions, then appends rows into Vectors, Pivots, Personas, Twists, and Cards.
+ */
+function generateGeminiScenariosMenu() {
+  var ui = SpreadsheetApp.getUi();
+  var apiKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+  if (!apiKey) {
+    var keyResp = ui.prompt(
+      'Gemini API Key Required',
+      'Paste a Gemini API key once (saved in private Script Properties), OR click Cancel to use "Gemini in Sheets Prompts (Zero API Key)" instead:',
+      ui.ButtonSet.OK_CANCEL
+    );
+    if (keyResp.getSelectedButton() !== ui.Button.OK) return;
+    apiKey = String(keyResp.getResponseText() || '').trim();
+    if (!apiKey) return;
+    PropertiesService.getScriptProperties().setProperty('GEMINI_API_KEY', apiKey);
+  }
+
+  var topicResp = ui.prompt(
+    'Generate SOC Scenario Questions with Gemini',
+    'Enter a threat focus and role goal (e.g. "BGP scrubbing + JA4 WAF bypass with IR triage vs. Security Architect escalation questions"):',
+    ui.ButtonSet.OK_CANCEL
+  );
+  if (topicResp.getSelectedButton() !== ui.Button.OK) return;
+  var topic = String(topicResp.getResponseText() || '').trim() || 'Multi-vector DDoS, WAF bypass, and two-tier IR-to-SA bridge escalation';
+
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss.getSheetByName(SHEET_NAMES.VECTORS)) {
+    setupTemplateSheets();
+  }
+  var meta = readMetaSheet_(ss.getSheetByName(SHEET_NAMES.META));
+  var prompt = buildGeminiSheetPrompt_(topic, meta);
+
+  var payload = {
+    model: 'gemini-3.8-flash',
+    input: prompt,
+    response_format: {
+      type: 'text',
+      mime_type: 'application/json'
+    }
+  };
+
+  var res = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
+    method: 'post',
+    contentType: 'application/json',
+    headers: {
+      'x-goog-api-key': apiKey
+    },
+    payload: JSON.stringify(payload),
+    muteHttpExceptions: true
+  });
+
+  var code = res.getResponseCode();
+  var bodyText = res.getContentText();
+  if (code < 200 || code >= 300) {
+    ui.alert('Gemini API returned HTTP ' + code + ':\n\n' + bodyText.slice(0, 600));
+    return;
+  }
+
+  var generatedText = extractGeminiResponseText_(bodyText);
+  if (!generatedText) {
+    ui.alert('Gemini API responded without scenario text. Raw preview:\n\n' + bodyText.slice(0, 500));
+    return;
+  }
+
+  var parsedPack;
+  try {
+    parsedPack = JSON.parse(stripCodeFences_(generatedText));
+  } catch (parseErr) {
+    ui.alert('Could not parse JSON from Gemini output:\n' + parseErr.message + '\n\nPreview:\n' + generatedText.slice(0, 500));
+    return;
+  }
+
+  var counts = appendGeneratedScenariosToSheet_(ss, parsedPack);
+  ui.alert(
+    'Gemini Scenario Questions Added!\n\n' +
+    '- Vectors added: ' + counts.vectors + '\n' +
+    '- Pivots added: ' + counts.pivots + '\n' +
+    '- Personas added: ' + counts.personas + '\n' +
+    '- Twists added: ' + counts.twists + '\n' +
+    '- Custom Cards added: ' + counts.cards + '\n\n' +
+    'Review the rows in your tabs, then run "Show / Copy Pack JSON" or sync your Web App URL in SOCC Incident Drill Deck.'
+  );
+}
+
+/**
+ * Displays zero-API-key Gemini in Google Sheets (=AI() and side panel) workflow prompts.
+ */
+function showGeminiSheetsPromptDialog() {
+  var formulaExample = '=AI("Generate 1 SOC Sev-1 entry vector openingAlert line (<=180 chars) using RFC-5737 IPs for topic: " & A2, B2)';
+  var sidePanelPrompt = [
+    'Generate 2 new scenario rows for the active Google Sheet tab using its exact column headers.',
+    '- Keep all IPs in RFC-5737 test ranges (192.0.2.x, 198.51.100.x, 203.0.113.x) and private ASNs (AS64512-AS65534).',
+    '- Valid products: ddos, waf, siem, cloud, api.',
+    '- Valid detectCards: inspect_waf_ja4, run_pcap_flow, correlate_siem_auth, query_origin_dns, hunt_endpoint_tree, audit_oauth_api.',
+    '- Valid mitigateCards: deploy_l7_mitigation, activate_bgp_scrubbing, rotate_revoke_tokens, lock_origin_fw, isolate_host, tune_fp_exception, enforce_dnssec_anycast.',
+    '- Frame partialHint and persona quotes as realistic SOC triage and Security Architect escalation questions.'
+  ].join('\n');
+
+  var esc = function (s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  };
+
+  var html =
+    '<div style="font-family:system-ui,-apple-system,sans-serif;padding:4px;font-size:13px;color:#1e293b;">' +
+      '<p style="margin:0 0 10px;">Use either <strong>Gemini in Google Sheets</strong> (Workspace side panel / <code>=AI()</code> formula) with zero API key, or set a key via <strong>Gemini AI Generator -&gt; Set Gemini API Key</strong> for 1-click JSON row insertion.</p>' +
+      '<label style="font-weight:700;font-size:12px;display:block;margin-bottom:4px;">1. Sheets Side Panel Prompt (highlight tab headers A1:N1 first):</label>' +
+      '<textarea id="panelPrompt" readonly style="width:100%;height:145px;font-family:monospace;font-size:11.5px;padding:8px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;">' + esc(sidePanelPrompt) + '</textarea>' +
+      '<label style="font-weight:700;font-size:12px;display:block;margin:10px 0 4px;">2. In-Cell =AI() Formula Example (generate openingAlert / scenario questions):</label>' +
+      '<textarea id="cellFormula" readonly style="width:100%;height:56px;font-family:monospace;font-size:11.5px;padding:8px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;">' + esc(formulaExample) + '</textarea>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">' +
+        '<span id="st" style="font-size:12px;color:#059669;font-weight:600;"></span>' +
+        '<button onclick="copyEl(\'panelPrompt\')" style="background:#0284c7;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;">Copy Side-Panel Prompt</button>' +
+      '</div>' +
+      '<script>function copyEl(id){var e=document.getElementById(id);e.select();document.execCommand("copy");document.getElementById("st").textContent="Copied!";}</script>' +
+    '</div>';
+
+  SpreadsheetApp.getUi().showModalDialog(
+    HtmlService.createHtmlOutput(html).setWidth(620).setHeight(390),
+    'Gemini in Google Sheets Workflow'
+  );
+}
+
+function buildGeminiSheetPrompt_(topic, meta) {
+  var orgContext = (meta && meta.name) ? meta.name : 'SOC Tabletop Training';
+  return [
+    'Generate a valid SOCC Incident Drill Deck JSON scenario expansion for Google Sheets.',
+    'Context: ' + orgContext,
+    'Focus Topic: ' + topic,
+    '',
+    'Rules:',
+    '1. Return ONLY a single valid JSON object (no markdown fences, no commentary).',
+    '2. Generate 2 vectors, 2 pivots, 1 persona, 2 twists, and 1 custom card.',
+    '3. Frame each vector partialHint and persona opening/twistReaction quotes to challenge two-tier SOC judgment (Incident Responder evidence gathering vs. Security Architect production containment).',
+    '4. Use ONLY RFC-5737 IPs (192.0.2.x, 198.51.100.x, 203.0.113.x), private ASNs (AS64512-AS65534), and .example domains.',
+    '5. Allowed products: ddos, waf, siem, cloud, api.',
+    '6. Allowed built-in detectCards: inspect_waf_ja4, run_pcap_flow, correlate_siem_auth, query_origin_dns, hunt_endpoint_tree, audit_oauth_api.',
+    '7. Allowed built-in mitigateCards / resolveCards: deploy_l7_mitigation, activate_bgp_scrubbing, rotate_revoke_tokens, lock_origin_fw, isolate_host, tune_fp_exception, enforce_dnssec_anycast, brief_bridge_comms.',
+    '',
+    'JSON Keys Required:',
+    '{',
+    '  "vectors": [{"id":"...","name":"...","mitre":"T1190","products":["waf"],"summary":"...","openingAlert":"...","detectCards":["inspect_waf_ja4"],"mitigateCards":["deploy_l7_mitigation"],"clueTelemetry":"...","partialHint":"...","mitigationTelemetry":"...","baseRps":150,"baseGbps":12.0,"baseErrPct":35}],',
+    '  "pivots": [{"id":"...","name":"...","mitre":"T1021","products":["siem"],"summary":"...","detectCards":["correlate_siem_auth"],"mitigateCards":["rotate_revoke_tokens"],"clueTelemetry":"...","mitigationTelemetry":"...","availDrain":6}],',
+    '  "personas": [{"id":"...","name":"...","role":"...","initials":"AB","trait":"...","quotes":{"opening":"...","goodProgress":"...","twistReaction":"...","commsRestored":"...","victory":"..."}}],',
+    '  "twists": [{"id":"...","title":"...","severity":"HIGH","products":["waf"],"summary":"...","telemetryLog":"...","resolveCards":["brief_bridge_comms"],"resolvedLog":"...","availHit":-6,"trustHit":-6,"ongoingAvailDrain":3,"ongoingTrustDrain":3}],',
+    '  "cards": [{"id":"...","name":"...","category":"investigate","products":["waf"],"cooldown":0,"desc":"...","genericSuccess":"..."}]',
+    '}'
+  ].join('\n');
+}
+
+function extractGeminiResponseText_(bodyText) {
+  try {
+    var data = JSON.parse(bodyText);
+    if (typeof data.output_text === 'string' && data.output_text.trim()) {
+      return data.output_text;
+    }
+    if (Array.isArray(data.outputs) && data.outputs.length) {
+      for (var i = data.outputs.length - 1; i >= 0; i--) {
+        if (data.outputs[i] && typeof data.outputs[i].text === 'string' && data.outputs[i].text.trim()) {
+          return data.outputs[i].text;
+        }
+      }
+    }
+    if (Array.isArray(data.candidates) && data.candidates[0] && data.candidates[0].content && Array.isArray(data.candidates[0].content.parts)) {
+      return data.candidates[0].content.parts.map(function (p) { return p.text || ''; }).join('');
+    }
+  } catch (e) {}
+  return '';
+}
+
+function stripCodeFences_(text) {
+  var cleaned = String(text || '').trim();
+  cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+  return cleaned;
+}
+
+function toCsv_(val) {
+  if (Array.isArray(val)) return val.join(', ');
+  return val ? String(val) : '';
+}
+
+function appendGeneratedScenariosToSheet_(ss, pack) {
+  var counts = { vectors: 0, pivots: 0, personas: 0, twists: 0, cards: 0 };
+  if (!pack || typeof pack !== 'object') return counts;
+
+  var vecSheet = ss.getSheetByName(SHEET_NAMES.VECTORS);
+  if (vecSheet && Array.isArray(pack.vectors)) {
+    pack.vectors.forEach(function (v) {
+      if (!v || !v.name) return;
+      vecSheet.appendRow([
+        v.id || 'vec_' + Date.now(), v.name, v.mitre || 'T1190', toCsv_(v.products),
+        v.summary || '', v.openingAlert || '', toCsv_(v.detectCards), toCsv_(v.mitigateCards),
+        v.clueTelemetry || '', v.partialHint || '', v.mitigationTelemetry || '',
+        Number(v.baseRps) || 120, Number(v.baseGbps) || 8.5, Number(v.baseErrPct) || 30
+      ]);
+      counts.vectors++;
+    });
+  }
+
+  var pivSheet = ss.getSheetByName(SHEET_NAMES.PIVOTS);
+  if (pivSheet && Array.isArray(pack.pivots)) {
+    pack.pivots.forEach(function (p) {
+      if (!p || !p.name) return;
+      pivSheet.appendRow([
+        p.id || 'piv_' + Date.now(), p.name, p.mitre || 'T1021', toCsv_(p.products),
+        p.summary || '', toCsv_(p.detectCards), toCsv_(p.mitigateCards),
+        p.clueTelemetry || '', p.mitigationTelemetry || '', Number(p.availDrain) || 6
+      ]);
+      counts.pivots++;
+    });
+  }
+
+  var perSheet = ss.getSheetByName(SHEET_NAMES.PERSONAS);
+  if (perSheet && Array.isArray(pack.personas)) {
+    pack.personas.forEach(function (b) {
+      if (!b || !b.name) return;
+      var q = b.quotes || {};
+      perSheet.appendRow([
+        b.id || 'per_' + Date.now(), b.name, b.role || 'Executive Stakeholder', b.initials || '', b.trait || '',
+        q.opening || b.opening || '', q.goodProgress || '', q.twistReaction || '', q.lowAvailability || '',
+        q.lowTrust || '', q.collateralDamage || '', q.commsRestored || '', q.victory || '', q.defeat || ''
+      ]);
+      counts.personas++;
+    });
+  }
+
+  var twSheet = ss.getSheetByName(SHEET_NAMES.TWISTS);
+  if (twSheet && Array.isArray(pack.twists)) {
+    pack.twists.forEach(function (t) {
+      if (!t || !t.title) return;
+      twSheet.appendRow([
+        t.id || 'tw_' + Date.now(), t.title, t.severity || 'HIGH', toCsv_(t.products),
+        t.summary || '', t.telemetryLog || '', toCsv_(t.resolveCards), t.resolvedLog || '',
+        t.lockCard || '', t.lockTurns || '',
+        Number(t.availHit) || -6, Number(t.trustHit) || -6,
+        Number(t.ongoingAvailDrain) || 3, Number(t.ongoingTrustDrain) || 3
+      ]);
+      counts.twists++;
+    });
+  }
+
+  var cardSheet = ss.getSheetByName(SHEET_NAMES.CARDS);
+  if (cardSheet && Array.isArray(pack.cards)) {
+    pack.cards.forEach(function (c) {
+      if (!c || !c.id || !c.name) return;
+      cardSheet.appendRow([
+        c.id, c.name, (c.category || 'investigate').toLowerCase(), toCsv_(c.products),
+        Number(c.cooldown) || 0, c.desc || '', c.genericSuccess || ''
+      ]);
+      counts.cards++;
+    });
+  }
+
+  return counts;
 }
 
 /* =========================================================================
