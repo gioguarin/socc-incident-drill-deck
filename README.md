@@ -14,7 +14,7 @@ Every release zip ships with both a **SHA-256 checksum** (`socc-drill-deck-apps-
 
 - **Expected SHA-256 (`socc-drill-deck-apps-script.zip`):**
   ```text
-  b29a13b2101ea55de0a9f223a8f72d80762ef384ed9641600e9e354c9c032aeb
+  9afe502f9a7b82a6d695aeafea05b4c2353793771ee576c7c5ac4729baa26183
   ```
 - **Verify checksum (macOS / Linux / Windows PowerShell):**
   ```bash
